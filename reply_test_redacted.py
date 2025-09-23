@@ -18,7 +18,7 @@ def send_email_with_attachment():
     
     sender_email = "YOUR_SENDER_EMAIL"  # 需要指定发送者邮箱
     target_email = "YOUR_TARGET_EMAIL"
-    query = f"contains(subject, '合作意向') and from/emailAddress/address eq '{target_email}'"
+    query = f"contains(subject, 'Sample') and from/emailAddress/address eq '{target_email}'"
     # Retrieve the latest 10 messages from the sender's mailbox
     messages = client.users[sender_email].messages.filter(query).top(10).get().execute_query()
 
@@ -27,13 +27,13 @@ def send_email_with_attachment():
         print(f"Subject: {msg.subject}")
     first_message = messages[-1]  # Get the most recent message
 
-    html_path = r"Mail.html"
+    html_path = "Mail.html"
     # HTML content
     html_body = open(html_path, "r", encoding="utf-8").read()
 
     message_body = ItemBody.html(html_body)
     # Prepare attachment
-    attachment_path = r"Attachment.pdf"
+    attachment_path = "Attachment.pdf"
     attachment_name = os.path.basename(attachment_path)
 
     # Read and encode attachment
